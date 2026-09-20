@@ -187,7 +187,7 @@ class PCellWrapper(pya.PCellDeclaration):
             self._printTraceBack()
             exit(1)
 
-    def __call__(self, name, value, description = None, constraint = None, unit = None):
+    def __call__(self, name, value, description = None, constraint = None, unit = None, tooltip=None):
         # NOTE: this is calles from inside defineParamSpecs as we
         # supply the "specs" object through self.
         readonly = False
@@ -207,6 +207,7 @@ class PCellWrapper(pya.PCellDeclaration):
             assert(False)
         paramDecl = pya.PCellParameterDeclaration(name, value_type, description, value, unit)
         paramDecl.readonly = readonly
+        paramDecl.tooltip = tooltip
 
         if type(constraint) is ChoiceConstraint:
             for v in constraint:
