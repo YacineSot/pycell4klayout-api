@@ -16,8 +16,8 @@
 #
 ########################################################################
 
-from cni.location import *
-from cni.orientation import *
+from .location import *
+from .orientation import *
 
 class Font(object):
     EURO_STYLE = 1

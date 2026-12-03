@@ -18,9 +18,9 @@
 
 from __future__ import annotations
 from functools import singledispatchmethod
-from cni.orientation import *
-from cni.point import *
-from cni.orientation import *
+from .orientation import *
+from .point import *
+from .orientation import *
 
 import pya
 

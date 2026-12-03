@@ -18,10 +18,10 @@
 
 from typing import List
 
-from cni.rect import *
-from cni.grouping import *
-from cni.pin import *
-from cni.term import *
+from .rect import *
+from .grouping import *
+from .pin import *
+from .term import *
 
 import pya
 
@@ -135,8 +135,8 @@ class Dlo(object):
                 raise Exception(f"Terminal '{name}' don't exists")
 
     def _getCurrentCellContext(self):
-        import cni.dlo
-        cell = cni.dlo.PyCellContext.getCurrentPyCellContext().cell
+        from .dlo import PyCellContext
+        cell = PyCellContext.getCurrentPyCellContext().cell
         cellContext = self._cellContexts.get(cell)
 
         if cellContext is None:

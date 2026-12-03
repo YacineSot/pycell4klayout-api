@@ -16,6 +16,9 @@
 #
 ########################################################################
 
+import sys
+
+
 class Layer(object):
 
     tech = None
@@ -23,11 +26,11 @@ class Layer(object):
 
     def __init__(self, name, purpose = 'drawing'):
         namePurpose = name if purpose is None else name + "." + purpose
-        import cni.dlo
-        layer, datatype = cni.dlo.PyCellContext.getCurrentPyCellContext().tech.stream_layers()[namePurpose]
+        from .dlo import PyCellContext
+        layer, datatype = PyCellContext.getCurrentPyCellContext().tech.stream_layers()[namePurpose]
 
         self._name = name
-        self._number = cni.dlo.PyCellContext.getCurrentPyCellContext().layout.layer(layer, datatype, namePurpose)
+        self._number = PyCellContext.getCurrentPyCellContext().layout.layer(layer, datatype, namePurpose)
         self._purposeName = purpose
 
     def getAttrs(self):

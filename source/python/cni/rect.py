@@ -16,10 +16,10 @@
 #
 ########################################################################
 
-from cni.shape import *
-from cni.box import Box
-from cni.layer import Layer
-from cni.tech import Tech
+from .shape import *
+from .box import Box
+from .layer import Layer
+from .tech import Tech
 
 import copy
 

@@ -17,10 +17,10 @@
 ########################################################################
 
 from __future__ import annotations
-from cni.physicalComponent import *
-from cni.paramarray import *
-from cni.shape import *
-from cni.orientation import *
+from .physicalComponent import *
+from .paramarray import *
+from .shape import *
+from .orientation import *
 import pya
 import sys
 

@@ -19,8 +19,9 @@
 from __future__ import annotations
 from typing import List
 
-from cni.termtype import TermType
-from cni.net import Net
+from .termtype import TermType
+from .net import Net
+# from .pin import Pin
 
 class Term(object):
     """
@@ -40,8 +41,8 @@ class Term(object):
     """
 
     def __init__(self, termName: str, termType: TermType = TermType.INPUT_OUTPUT):
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if termName == "":
             raise Exception("Empty terminal name given")
@@ -82,7 +83,7 @@ class Term(object):
 
         """
         if self._net is None:
-            raise Exception(f"No net associated for terminal {termName}")
+            raise Exception(f"No net associated for terminal {self._name}")
 
         return self._net
 
@@ -108,8 +109,8 @@ class Term(object):
 
         """
 
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if name == "" or impl.hasTerm(name):
             raise Exception(f"Term {name} already defined")

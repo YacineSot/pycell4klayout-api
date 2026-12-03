@@ -16,11 +16,11 @@
 #
 ########################################################################
 
-from cni.box import *
-from cni.shape import *
-from cni.rect import *
-from cni.location import Location
-from cni.transform import Transform
+from .box import *
+from .shape import *
+from .rect import *
+from .location import Location
+from .transform import Transform
 
 import pya
 import copy

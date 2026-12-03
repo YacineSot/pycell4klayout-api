@@ -18,8 +18,8 @@
 
 from __future__ import annotations
 
-from cni.point import *
-from cni.ulist import *
+from .point import *
+from .ulist import *
 
 class PointList(ulist[Point]):
 

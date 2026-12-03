@@ -18,11 +18,11 @@
 
 from functools import singledispatchmethod
 
-from cni.shape import Shape
-from cni.term import Term
-from cni.box import Box
-from cni.layer import Layer
-from cni.ulist import ulist
+from .shape import Shape
+from .term import Term
+from .box import Box
+from .layer import Layer
+from .ulist import ulist
 
 import pya
 
@@ -53,8 +53,8 @@ class Pin(object):
         self._shapes = []
         self._layers = []
 
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if impl.hasPin(pinName):
             raise Exception(f"Pin {pinName} already defined")
@@ -110,8 +110,8 @@ class Pin(object):
         :type name: string
         """
 
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if impl.hasPin(name):
             raise Exception(f"Pin {name} already defined")

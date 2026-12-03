@@ -16,13 +16,13 @@
 #
 ########################################################################
 
-from cni.shape import *
-from cni.layer import *
-from cni.box import *
-from cni.point import *
-from cni.pointlist import *
+from .shape import *
+from .layer import *
+from .box import *
+from .point import *
+from .pointlist import *
 
-from cni.tech import Tech
+from .tech import Tech
 
 import pya
 

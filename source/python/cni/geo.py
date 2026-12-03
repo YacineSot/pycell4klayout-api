@@ -17,12 +17,12 @@
 ########################################################################
 
 from __future__ import annotations
-from cni.grouping import *
-from cni.pointlist import PointList
-from cni.point import Point
-from cni.polygon import Polygon
-from cni.dlo import Tech
-from cni.shapefilter import ShapeFilter
+from .grouping import *
+from .pointlist import PointList
+from .point import Point
+from .polygon import Polygon
+from .dlo import Tech
+from .shapefilter import ShapeFilter
 
 import pya
 

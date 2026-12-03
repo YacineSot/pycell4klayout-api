@@ -17,9 +17,9 @@
 ########################################################################
 
 from __future__ import annotations
-from cni.physicalComponent import *
-from cni.dlo import Tech
-from cni.dlo import Box
+from .physicalComponent import *
+from .dlo import Tech
+from .dlo import Box
 
 import pya
 import sys

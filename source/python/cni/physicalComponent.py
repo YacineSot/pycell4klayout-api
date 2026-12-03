@@ -18,11 +18,11 @@
 
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from cni.ulist import *
-from cni.namemapper import NameMapper
-from cni.transform import Transform
-from cni.shapefilter import ShapeFilter
-from cni.layer import Layer
+from .ulist import *
+from .namemapper import NameMapper
+from .transform import Transform
+from .shapefilter import ShapeFilter
+from .layer import Layer
 
 import pya
 import re
@@ -68,8 +68,8 @@ class PhysicalComponent(ABC):
         components2 = ulist[PhysicalComponent]()
         components2.append(component)
 
-        import cni.geo
-        return cni.geo.fgOr(components1, components2, resultLayer)
+        from  .geo import fgOr
+        return fgOr(components1, components2, resultLayer)
 
     def fgXor(self, component: PhysicalComponent, resultLayer: Layer, filter: ShapeFilter = ShapeFilter()) -> Grouping:
         """
@@ -93,8 +93,8 @@ class PhysicalComponent(ABC):
         components2 = ulist[PhysicalComponent]()
         components2.append(component)
 
-        import cni.geo
-        return cni.geo.fgXor(components1, components2, resultLayer, filter)
+        from .geo import fgXor
+        return fgXor(components1, components2, resultLayer, filter)
 
     def fgAnd(self, component: PhysicalComponent, resultLayer: Layer) -> Grouping:
         """
@@ -118,8 +118,8 @@ class PhysicalComponent(ABC):
         components2 = ulist[PhysicalComponent]()
         components2.append(component)
 
-        import cni.geo
-        return cni.geo.fgAnd(components1, components2, resultLayer)
+        from .geo import fgAnd
+        return fgAnd(components1, components2, resultLayer)
 
     def fgNot(self, component: PhysicalComponent, resultLayer: Layer) -> Grouping:
         """
@@ -144,8 +144,8 @@ class PhysicalComponent(ABC):
         components2 = ulist[PhysicalComponent]()
         components2.append(component)
 
-        import cni.geo
-        return cni.geo.fgNot(components1, components2, resultLayer)
+        from .geo import fgNot
+        return fgNot(components1, components2, resultLayer)
 
     def fgSize(self, filter: ShapeFilter, sizeValue: float, resultLayer: Layer, grid: float = None) -> Grouping:
         """
@@ -173,8 +173,8 @@ class PhysicalComponent(ABC):
         components = ulist[PhysicalComponent]()
         components.append(self)
 
-        import cni.geo
-        return cni.geo.fgSize(components, filter, sizeValue, resultLayer, grid)
+        from .geo import fgSize
+        return fgSize(components, filter, sizeValue, resultLayer, grid)
 
     @abstractmethod
     def destroy(self):

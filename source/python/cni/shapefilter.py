@@ -16,7 +16,7 @@
 #
 ########################################################################
 
-from cni.layer import Layer
+from .layer import Layer
 
 class ShapeFilter(object):
     """

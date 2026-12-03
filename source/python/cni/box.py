@@ -18,11 +18,11 @@
 
 from __future__ import annotations
 
-from cni.constants import *
-from cni.location import *
-from cni.point import *
-from cni.namemapper import *
-from cni.transform import *
+from .constants import *
+from .location import *
+from .point import *
+from .namemapper import *
+from .transform import *
 
 import pya
 
@@ -66,8 +66,8 @@ class Box(object):
 
     def destroy(self):
         if not self.box._destroyed():
-            import cni.shape
-            cni.shape.Shape.getCell().shapes(self.__rect.getShape().layer).erase(self.__rect.getShape())
+            from .shape import Shape
+            Shape.getCell().shapes(self.__rect.getShape().layer).erase(self.__rect.getShape())
             self.box._destroy()
         else:
             pya.Logger.warn(f"Box.destroy: already destroyed!")
@@ -197,8 +197,8 @@ class Box(object):
 
     def moveBy(self, dx: float, dy: float) -> None:
         movedBox = pya.DTrans(dx, dy) * self.box
-        import cni.shape
-        shape = cni.shape.Shape.getCell().shapes(self.__rect._shape.layer).insert(movedBox)
+        from .shape import Shape
+        shape = Shape.getCell().shapes(self.__rect._shape.layer).insert(movedBox)
         self.destroy()
         self.__rect._shape = shape
         self.box = movedBox
@@ -304,8 +304,8 @@ class Box(object):
             raise Exception("No rect set for box!")
 
         transformedBox = self.box.transformed(transform.transform)
-        import cni.shape
-        shape = cni.shape.Shape.getCell().shapes(self.__rect._shape.layer).insert(transformedBox)
+        from .shape import Shape
+        shape = Shape.getCell().shapes(self.__rect._shape.layer).insert(transformedBox)
         self.destroy()
         self.__rect._shape = shape
         self.box = transformedBox

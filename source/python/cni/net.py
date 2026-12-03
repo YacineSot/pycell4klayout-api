@@ -19,7 +19,9 @@
 from __future__ import annotations
 from typing import List
 
-from cni.signaltype import SignalType
+from .signaltype import SignalType
+#from .term import Term
+#from .pin import Pin
 
 class Net(object):
     """
@@ -37,8 +39,8 @@ class Net(object):
     """
 
     def __init__(self, netName: str, sigType: SignalType = SignalType.SIGNAL, isGlobal: bool = False):
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if netName == "":
             raise Exception("Empty net name given")
@@ -92,8 +94,8 @@ class Net(object):
 
         """
 
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
 
         if name == "" or impl.hasNet(name):
             raise Exception(f"Net {name} already defined")

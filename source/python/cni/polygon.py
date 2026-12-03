@@ -17,10 +17,10 @@
 ########################################################################
 
 from functools import singledispatchmethod
-from cni.shape import *
-from cni.layer import *
-from cni.pointlist import *
-from cni.tech import Tech
+from .shape import *
+from .layer import *
+from .pointlist import *
+from .tech import Tech
 
 import pya
 import copy

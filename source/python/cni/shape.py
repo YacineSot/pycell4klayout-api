@@ -17,11 +17,11 @@
 ########################################################################
 
 from __future__ import annotations
-from cni.box import *
-from cni.physicalComponent import *
-from cni.layer import *
-from cni.shapefilter import *
-from cni.constants import *
+from .box import *
+from .physicalComponent import *
+from .layer import *
+from .shapefilter import *
+from .constants import *
 
 import pya
 
@@ -29,8 +29,8 @@ class Shape(PhysicalComponent):
 
     @classmethod
     def getCell(cls) -> pya.Cell:
-        import cni.dlo
-        return cni.dlo.PyCellContext.getCurrentPyCellContext().cell
+        from .dlo import PyCellContext
+        return PyCellContext.getCurrentPyCellContext().cell
 
     def __init__(self, layer: Layer, bbox: Box):
         self._shape = None  # pya.Shape
@@ -39,18 +39,18 @@ class Shape(PhysicalComponent):
         self._net = None
         self._pin = None
 
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
         impl.addShape(self)
 
     def destroy(self) -> None:
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
         impl.removeShape(self)
 
     def addShape(self) -> None:
-        import cni.dlo
-        impl = cni.dlo.PyCellContext.getCurrentPyCellContext().impl
+        from .dlo import PyCellContext
+        impl = PyCellContext.getCurrentPyCellContext().impl
         impl.addShape(self)
 
     def set_shape(self, shape: pya.Shape):
